@@ -1,0 +1,644 @@
+{
+  "info": {
+    "_postman_id": "ba57497f-d7fe-4ff1-b915-dd879fa6d3af",
+    "name": "Testes Clyvet - FIAP",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "49658428",
+    "_collection_link": "https://go.postman.co/collection/49658428-ba57497f-d7fe-4ff1-b915-dd879fa6d3af?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Cadastrar Tutor",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nome\": \"João da Silva\",\r\n  \"cpf\": \"111.222.333-43\",\r\n  \"telefone\": \"(11) 98888-7776\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/tutores",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "tutores"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Buscar Tutor por ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/tutores/100",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "tutores",
+            "100"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Atualizar Tutor",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nome\": \"João da Silva Sauro\",\r\n  \"cpf\": \"111.222.333-44\",\r\n  \"telefone\": \"(11) 95555-4444\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/tutores/100",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "tutores",
+            "100"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Deletar Tutor",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/tutores/104",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "tutores",
+            "104"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cadastrar Clinica",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nome\": \"Clínica Clyvo Central\",\r\n  \"cnpj\": \"13.345.698/0021-99\",\r\n  \"endereco\": \"Avenida Paulista, 1002\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/clinicas",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "clinicas"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Buscar Clínica por ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/clinicas/103",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "clinicas",
+            "103"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Atualizar Clínica",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nome\": \"Clínica Clyvo Central\",\r\n  \"cnpj\": \"12.345.678/0001-99\",\r\n  \"logradouro\": \"Avenida Paulista, 1500\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/clinicas/103",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "clinicas",
+            "103"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Deletar Clínica",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/clinicas/103",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "clinicas",
+            "103"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cadastrar Veterinario",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nome\": \"Dra. Ana Souza\",\r\n  \"crmv\": \"SP-12345\",\r\n  \"especialidade\": \"Dermatologia\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/veterinarios",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "veterinarios"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Buscar Veterinário por ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/veterinarios/101",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "veterinarios",
+            "101"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Atualizar Veterinário",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nome\": \"Dra. Ana Souza\",\r\n  \"crmv\": \"SP-12345\",\r\n  \"telefone\": \"116767676764\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/veterinarios/101",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "veterinarios",
+            "101"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Deletar Veterinário",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/veterinarios/101",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "veterinarios",
+            "101"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cadastrar Pet",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nome\": \"Bob\",\r\n  \"especie\": \"Cachorro\",\r\n  \"cor\": \"Caramelo\",\r\n  \"idade\": 3,\r\n  \"peso\": 12.5,\r\n  \"idTutor\": 103\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/pets",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "pets"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Buscar Pet por ID",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/pets/108",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "pets",
+            "108"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Atualizar Pet",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nome\": \"Bob Atualizado\",\r\n  \"especie\": \"Cachorro\",\r\n  \"cor\": \"Caramelo Escuro\",\r\n  \"idade\": 4,\r\n  \"peso\": 15.0,\r\n  \"idTutor\": 1\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/pets/108",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "pets",
+            "108"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Deletar Pet",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/pets/108",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "pets",
+            "108"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cadastrar Consulta",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"idVeterinario\": 101,\r\n  \"idPet\": 108, \r\n  \"idClinica\": 103,\r\n  \"status\": \"AGENDADA\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/consultas",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "consultas"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Buscar Consulta por ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/consultas/101",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "consultas",
+            "101"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Atualizar Consulta",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"idVeterinario\": 100,\r\n  \"idPet\": 107, \r\n  \"idClinica\": 102,\r\n  \"status\": \"REALIZADA\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/consultas/101",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "consultas",
+            "101"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Deletar Consulta",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/consultas/101",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "consultas",
+            "101"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cadastrar Prontuario",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"diagnostico\": \"Paciente Bob apresentou quadro de alergia cutânea. Prescrito antialérgico por 7 dias. Retorno agendado.\",\r\n  \"dataRegistro\": \"2026-05-21T10:30:00\",\r\n  \"idPet\": 109,\r\n  \"idVeterinario\": 100\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/prontuarios",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "prontuarios"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Buscar Prontuário por ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/prontuarios/103",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "prontuarios",
+            "103"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Atualizar Prontuário",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"diagnostico\": \"Paciente Bob apresentou melhora na alergia cutânea. Manter antialérgico por mais 3 dias.\",\r\n  \"dataRegistro\": \"2026-05-21T10:30:00\",\r\n  \"idPet\": 109,\r\n  \"idVeterinario\": 100\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/prontuarios/103",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "prontuarios",
+            "103"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Deletar Prontuário",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/prontuarios/103",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "prontuarios",
+            "103"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
