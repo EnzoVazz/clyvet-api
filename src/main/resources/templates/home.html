@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Clyvet - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+    <nav class="bg-blue-800 p-4 text-white flex justify-between items-center">
+        <div class="font-bold text-xl">Clyvet - Painel de Controle</div>
+        
+        <div class="flex items-center gap-4">
+            <!-- Mostra o nome do usuário logado dinamicamente -->
+            <span class="text-sm">Logado como: <strong sec:authentication="name"></strong></span>
+            
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="bg-red-500 hover:bg-red-600 px-4 py-2 rounded font-semibold text-sm">Sair</button>
+            </form>
+        </div>
+    </nav>
+
+    <div class="container mx-auto mt-10 p-5 bg-white rounded-lg shadow max-w-4xl">
+
+        <div th:if="${param.acessoNegado}" class="bg-red-100 text-red-700 p-3 rounded mb-4 text-sm text-center">
+            Você não tem permissão para acessar essa área. Ela é exclusiva para outro perfil de usuário.
+        </div>
+
+        <h2 class="text-2xl font-bold text-gray-800 border-b pb-2 mb-6">Acesso Rápido</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            <!-- CAIXA EXCLUSIVA DO TUTOR -->
+            <div sec:authorize="hasRole('TUTOR')" class="border border-blue-200 rounded-lg p-6 bg-blue-50 flex flex-col items-center justify-center text-center">
+                <h3 class="text-lg font-bold text-blue-800 mb-2">Área do Tutor</h3>
+                <p class="text-sm text-gray-600 mb-4">Agende novas consultas para os seus pets com nossos especialistas.</p>
+                <a th:href="@{/agendamento/novo}" class="bg-blue-600 text-white px-6 py-2 rounded-md hover:bg-blue-700 font-semibold shadow w-full">Agendar Consulta</a>
+            </div>
+
+            <!-- CAIXA EXCLUSIVA DO VETERINÁRIO -->
+            <div sec:authorize="hasRole('VETERINARIO')" class="border border-green-200 rounded-lg p-6 bg-green-50 flex flex-col items-center justify-center text-center">
+                <h3 class="text-lg font-bold text-green-800 mb-2">Área Médica</h3>
+                <p class="text-sm text-gray-600 mb-4">Registre o diagnóstico e a prescrição do atendimento realizado.</p>
+                <a th:href="@{/prontuario/novo}" class="bg-green-600 text-white px-6 py-2 rounded-md hover:bg-green-700 font-semibold shadow w-full">Emitir Prontuário</a>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

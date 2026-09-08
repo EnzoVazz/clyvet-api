@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Clyvet - Novo Agendamento</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 h-screen p-10">
+
+    <div class="max-w-lg mx-auto bg-white p-8 rounded-lg shadow-md">
+        <h2 class="text-2xl font-bold text-blue-800 mb-6 border-b pb-2">Agendar Nova Consulta</h2>
+
+        <!-- Alerta de Sucesso -->
+        <div th:if="${mensagemSucesso}" class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 mb-6">
+            <p th:text="${mensagemSucesso}"></p>
+        </div>
+
+        <form th:action="@{/agendamento/novo}" th:object="${consultaDTO}" method="post" class="space-y-4">
+            
+            <!-- Campo ID do Pet -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700">ID do Pet</label>
+                <input type="number" th:field="*{idPet}" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm">
+                <!-- Mostra o erro do Spring Boot caso o campo falhe na validação -->
+                <span th:if="${#fields.hasErrors('idPet')}" th:errors="*{idPet}" class="text-red-500 text-xs italic"></span>
+            </div>
+
+            <!-- Campo ID do Veterinário -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700">ID do Veterinário</label>
+                <input type="number" th:field="*{idVeterinario}" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm">
+                <span th:if="${#fields.hasErrors('idVeterinario')}" th:errors="*{idVeterinario}" class="text-red-500 text-xs italic"></span>
+            </div>
+
+            <!-- Campo Data e Hora -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Data e Hora da Consulta</label>
+                <input type="datetime-local" th:field="*{dataHora}" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm">
+                <span th:if="${#fields.hasErrors('dataHora')}" th:errors="*{dataHora}" class="text-red-500 text-xs italic"></span>
+            </div>
+
+            <div class="flex justify-between items-center mt-6">
+                <a th:href="@{/home}" class="text-sm text-blue-600 hover:underline">Voltar ao Painel</a>
+                <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded-md hover:bg-blue-700 font-semibold shadow-sm">
+                    Confirmar Agendamento
+                </button>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

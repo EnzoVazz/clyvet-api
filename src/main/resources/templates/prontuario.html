@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Clyvet - Emitir Prontuário</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 h-screen p-10">
+
+    <div class="max-w-xl mx-auto bg-white p-8 rounded-lg shadow-md">
+        <h2 class="text-2xl font-bold text-blue-800 mb-6 border-b pb-2">Emitir Prontuário Médico</h2>
+
+        <!-- Alerta de Sucesso -->
+        <div th:if="${mensagemSucesso}" class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 mb-6">
+            <p th:text="${mensagemSucesso}"></p>
+        </div>
+
+        <form th:action="@{/prontuario/novo}" th:object="${prontuarioDTO}" method="post" class="space-y-4">
+            
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">ID da Consulta</label>
+                    <input type="number" th:field="*{idConsulta}" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm">
+                    <span th:if="${#fields.hasErrors('idConsulta')}" th:errors="*{idConsulta}" class="text-red-500 text-xs italic"></span>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Peso do Pet (kg)</label>
+                    <input type="number" step="0.1" th:field="*{peso}" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm">
+                    <span th:if="${#fields.hasErrors('peso')}" th:errors="*{peso}" class="text-red-500 text-xs italic"></span>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Diagnóstico</label>
+                <textarea th:field="*{diagnostico}" rows="3" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm" placeholder="Descreva os sintomas e o diagnóstico..."></textarea>
+                <span th:if="${#fields.hasErrors('diagnostico')}" th:errors="*{diagnostico}" class="text-red-500 text-xs italic"></span>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Prescrição Médica (Opcional)</label>
+                <textarea th:field="*{prescricao}" rows="2" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm" placeholder="Medicamentos recomendados..."></textarea>
+            </div>
+
+            <div class="flex justify-between items-center mt-6">
+                <a th:href="@{/home}" class="text-sm text-blue-600 hover:underline">Voltar ao Painel</a>
+                <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded-md hover:bg-blue-700 font-semibold shadow-sm">
+                    Salvar Prontuário
+                </button>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>
