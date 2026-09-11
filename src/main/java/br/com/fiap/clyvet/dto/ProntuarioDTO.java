@@ -8,6 +8,7 @@ public class ProntuarioDTO {
     private Long id;
     private String diagnostico;
     private LocalDate dataRegistro;
+    private Long idPet;
 
     public ProntuarioDTO() {
     }
@@ -18,11 +19,13 @@ public class ProntuarioDTO {
         this.dataRegistro = dataRegistro;
     }
 
-    // Construtor que recebe a entidade
     public ProntuarioDTO(Prontuario prontuario) {
         this.id = prontuario.getId();
         this.diagnostico = prontuario.getDiagnostico();
         this.dataRegistro = prontuario.getDataRegistro();
+        if (prontuario.getPet() != null) {
+            this.idPet = prontuario.getPet().getId();
+        }
     }
 
     public Long getId() { return id; }
@@ -33,4 +36,7 @@ public class ProntuarioDTO {
 
     public LocalDate getDataRegistro() { return dataRegistro; }
     public void setDataRegistro(LocalDate dataRegistro) { this.dataRegistro = dataRegistro; }
+
+    public Long getIdPet() { return idPet; }
+    public void setIdPet(Long idPet) { this.idPet = idPet; }
 }

@@ -18,18 +18,19 @@ public class Prontuario {
     @Column(name = "data_registro")
     private LocalDate dataRegistro;
 
-    // --- Construtor Vazio ---
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_pet")
+    private Pet pet;
+
     public Prontuario() {
     }
 
-    // --- Construtor Cheio ---
     public Prontuario(Long id, String diagnostico, LocalDate dataRegistro) {
         this.id = id;
         this.diagnostico = diagnostico;
         this.dataRegistro = dataRegistro;
     }
 
-    // --- Getters e Setters ---
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
@@ -38,4 +39,7 @@ public class Prontuario {
 
     public LocalDate getDataRegistro() { return dataRegistro; }
     public void setDataRegistro(LocalDate dataRegistro) { this.dataRegistro = dataRegistro; }
+
+    public Pet getPet() { return pet; }
+    public void setPet(Pet pet) { this.pet = pet; }
 }

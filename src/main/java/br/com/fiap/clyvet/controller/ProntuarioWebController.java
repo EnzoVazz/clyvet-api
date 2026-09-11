@@ -57,6 +57,7 @@ public class ProntuarioWebController {
         Prontuario prontuario = new Prontuario();
         prontuario.setDiagnostico(prontuarioDTO.getDiagnostico());
         prontuario.setDataRegistro(LocalDate.now());
+        prontuario.setPet(consulta.getPet());
         Prontuario prontuarioSalvo = prontuarioRepository.save(prontuario);
 
         consulta.setProntuario(prontuarioSalvo);
