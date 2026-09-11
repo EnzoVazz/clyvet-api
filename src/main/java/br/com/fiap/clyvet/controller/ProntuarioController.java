@@ -9,6 +9,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Optional;
 
 @RestController
@@ -20,6 +21,14 @@ public class ProntuarioController {
 
     public ProntuarioController(ProntuarioRepository prontuarioRepository) {
         this.prontuarioRepository = prontuarioRepository;
+    }
+
+    @GetMapping
+    @Operation(summary = "Lista todos os Prontuários", description = "Retorna o histórico clínico completo. Usado pelo aplicativo mobile.")
+    public List<ProntuarioDTO> listarProntuarios() {
+        return prontuarioRepository.findAll().stream()
+                .map(ProntuarioDTO::new)
+                .toList();
     }
 
     @GetMapping("/{id}")

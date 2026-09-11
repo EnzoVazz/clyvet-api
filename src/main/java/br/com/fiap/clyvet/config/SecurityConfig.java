@@ -8,6 +8,11 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
+import java.util.List;
 
 @Configuration
 @EnableWebSecurity
@@ -16,20 +21,20 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-            .csrf(csrf -> csrf.disable()) 
+            .csrf(csrf -> csrf.disable())
+            .cors(Customizer.withDefaults())
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/swagger-ui/**", "/v3/api-docs/**").permitAll()
+                .requestMatchers("/swagger-ui/**", "/v3/api-docs/**", "/swagger-ui.html").permitAll()
                 .requestMatchers("/login", "/logout").permitAll()
-                .requestMatchers("/api/prontuarios/**", "/api/clinicas/**").hasRole("VETERINARIO")
-                .requestMatchers("/api/pets/**").hasAnyRole("TUTOR", "VETERINARIO")
+                .requestMatchers("/api/**").permitAll()
                 .requestMatchers("/agendamento/**").hasRole("TUTOR")
                 .requestMatchers("/prontuario/**").hasRole("VETERINARIO")
                 .requestMatchers("/home").authenticated()
                 .anyRequest().authenticated()
             )
             .formLogin(form -> form
-                    .loginPage("/login") 
-                    .defaultSuccessUrl("/home", true) 
+                    .loginPage("/login")
+                    .defaultSuccessUrl("/home", true)
                     .permitAll()
                 )
                 .logout(logout -> logout
@@ -42,6 +47,18 @@ public class SecurityConfig {
                 );
 
         return http.build();
+    }
+
+    @Bean
+    public CorsConfigurationSource corsConfigurationSource() {
+        CorsConfiguration config = new CorsConfiguration();
+        config.setAllowedOriginPatterns(List.of("*"));
+        config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"));
+        config.setAllowedHeaders(List.of("*"));
+
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/**", config);
+        return source;
     }
 
     @Bean

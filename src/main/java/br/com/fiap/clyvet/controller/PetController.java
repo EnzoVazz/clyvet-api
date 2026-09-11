@@ -6,10 +6,12 @@ import br.com.fiap.clyvet.model.Tutor;
 import br.com.fiap.clyvet.repository.PetRepository;
 import br.com.fiap.clyvet.service.PetService;
 import org.springframework.http.ResponseEntity;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
+import java.util.List;
 import java.util.Optional;
 
 @RestController
@@ -23,6 +25,24 @@ public class PetController {
     public PetController(PetRepository petRepository, PetService petService) {
         this.petRepository = petRepository;
         this.petService = petService;
+    }
+
+    @GetMapping
+    @Transactional(readOnly = true)
+    @Operation(summary = "Lista todos os Pets", description = "Retorna o cadastro completo de animais. Usado pelo aplicativo mobile na área do veterinário.")
+    public List<PetDTO> listarPets() {
+        return petRepository.findAll().stream()
+                .map(pet -> converterParaDTO(pet, petService.gerarAlertaClinico(pet.getId())))
+                .toList();
+    }
+
+    @GetMapping("/tutor/{tutorId}")
+    @Transactional(readOnly = true)
+    @Operation(summary = "Lista os Pets de um Tutor", description = "Retorna apenas os animais vinculados ao identificador do tutor. Usado pelo aplicativo mobile na área do tutor.")
+    public List<PetDTO> listarPetsDoTutor(@PathVariable Long tutorId) {
+        return petRepository.findByTutorId(tutorId).stream()
+                .map(pet -> converterParaDTO(pet, petService.gerarAlertaClinico(pet.getId())))
+                .toList();
     }
 
     @GetMapping("/{id}")

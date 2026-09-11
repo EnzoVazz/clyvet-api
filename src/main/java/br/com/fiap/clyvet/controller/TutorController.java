@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.*;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
+import java.util.List;
 import java.util.Optional;
 
 @RestController
@@ -19,6 +20,14 @@ public class TutorController {
 
     public TutorController(TutorRepository tutorRepository) {
         this.tutorRepository = tutorRepository;
+    }
+
+    @GetMapping
+    @Operation(summary = "Lista todos os Tutores", description = "Retorna os responsáveis cadastrados. Usado pelo aplicativo quando o veterinário vincula um pet.")
+    public List<TutorDTO> listarTutores() {
+        return tutorRepository.findAll().stream()
+                .map(TutorDTO::new)
+                .toList();
     }
 
     @GetMapping("/{id}")
