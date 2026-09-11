@@ -1,7 +1,11 @@
 package br.com.fiap.clyvet.controller;
 
 import br.com.fiap.clyvet.dto.NovoProntuarioDTO;
+import br.com.fiap.clyvet.model.Consulta;
+import br.com.fiap.clyvet.model.Pet;
 import br.com.fiap.clyvet.model.Prontuario;
+import br.com.fiap.clyvet.repository.ConsultaRepository;
+import br.com.fiap.clyvet.repository.PetRepository;
 import br.com.fiap.clyvet.repository.ProntuarioRepository;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,7 +16,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+
 import java.time.LocalDate;
+import java.util.Optional;
 
 @Controller
 @RequestMapping("/prontuario")
@@ -20,6 +26,12 @@ public class ProntuarioWebController {
 
     @Autowired
     private ProntuarioRepository prontuarioRepository;
+
+    @Autowired
+    private ConsultaRepository consultaRepository;
+
+    @Autowired
+    private PetRepository petRepository;
 
     @GetMapping("/novo")
     public String exibirFormulario(Model model) {
@@ -30,17 +42,30 @@ public class ProntuarioWebController {
     @PostMapping("/novo")
     public String salvarProntuario(@Valid @ModelAttribute("prontuarioDTO") NovoProntuarioDTO prontuarioDTO,
                                    BindingResult bindingResult, Model model) {
-        
+
         if (bindingResult.hasErrors()) {
             return "prontuario";
         }
 
-        Prontuario prontuario = new Prontuario();
-        // A sua entidade Prontuario só tem Diagnostico e Data (ignoramos peso e consulta no banco)
-        prontuario.setDiagnostico(prontuarioDTO.getDiagnostico());
-        prontuario.setDataRegistro(LocalDate.now()); 
+        Optional<Consulta> consultaOpt = consultaRepository.findById(prontuarioDTO.getIdConsulta());
+        if (consultaOpt.isEmpty()) {
+            bindingResult.rejectValue("idConsulta", "error.idConsulta", "Consulta não encontrada com esse ID.");
+            return "prontuario";
+        }
+        Consulta consulta = consultaOpt.get();
 
-        prontuarioRepository.save(prontuario);
+        Prontuario prontuario = new Prontuario();
+        prontuario.setDiagnostico(prontuarioDTO.getDiagnostico());
+        prontuario.setDataRegistro(LocalDate.now());
+        Prontuario prontuarioSalvo = prontuarioRepository.save(prontuario);
+
+        consulta.setProntuario(prontuarioSalvo);
+        consulta.setStatus("REALIZADA");
+        consultaRepository.save(consulta);
+
+        Pet pet = consulta.getPet();
+        pet.setPeso(prontuarioDTO.getPeso());
+        petRepository.save(pet);
 
         model.addAttribute("mensagemSucesso", "Prontuário médico salvo oficialmente no banco de dados!");
         return "prontuario";
