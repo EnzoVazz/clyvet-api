@@ -1,52 +1,106 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>Clyvet - Novo Agendamento</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-gray-50 h-screen p-10">
+<head th:replace="~{fragments/chrome :: head('ClyVet · Agendar consulta')}"></head>
+<body class="bg-cream text-ink font-sans min-h-screen">
 
-    <div class="max-w-lg mx-auto bg-white p-8 rounded-lg shadow-md">
-        <h2 class="text-2xl font-bold text-blue-800 mb-6 border-b pb-2">Agendar Nova Consulta</h2>
+<header th:replace="~{fragments/chrome :: nav}"></header>
 
-        <!-- Alerta de Sucesso -->
-        <div th:if="${mensagemSucesso}" class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 mb-6">
-            <p th:text="${mensagemSucesso}"></p>
+<main class="max-w-6xl mx-auto px-4 py-8 grid lg:grid-cols-[minmax(0,1fr)_320px] gap-6">
+
+    <section class="bg-white border border-sand rounded-3xl p-6 md:p-8">
+        <p class="text-xs uppercase tracking-wide text-pine font-semibold">Fluxo do tutor</p>
+        <h1 class="font-display text-3xl mt-1">Agendar consulta</h1>
+        <p class="text-sm text-ink/70 mt-2 mb-6">A consulta é gravada com status AGENDADA e vinculada à clínica já cadastrada.</p>
+
+        <div th:if="${consultaCriada}" class="bg-moss text-pinedark border border-pine/20 rounded-2xl px-4 py-4 mb-5 text-sm">
+            Consulta agendada. O veterinário encontra esse horário na lista do prontuário, pelo nome do pet.
         </div>
 
-        <form th:action="@{/agendamento/novo}" th:object="${consultaDTO}" method="post" class="space-y-4">
-            
-            <!-- Campo ID do Pet -->
-            <div>
-                <label class="block text-sm font-medium text-gray-700">ID do Pet</label>
-                <input type="number" th:field="*{idPet}" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm">
-                <!-- Mostra o erro do Spring Boot caso o campo falhe na validação -->
-                <span th:if="${#fields.hasErrors('idPet')}" th:errors="*{idPet}" class="text-red-500 text-xs italic"></span>
+        <div th:if="${consultaCancelada}" class="bg-moss text-pinedark border border-pine/20 rounded-2xl px-4 py-4 mb-5 text-sm">
+            A consulta de <span class="font-semibold" th:text="${consultaCancelada}">Luna</span> foi cancelada e saiu da lista do veterinário.
+        </div>
+
+        <form th:action="@{/agendamento/novo}" th:object="${consultaDTO}" method="post" class="space-y-5">
+
+            <div th:if="${erroGeral}" class="bg-red-50 text-red-800 border border-red-200 rounded-2xl px-4 py-3 text-sm" th:text="${erroGeral}"></div>
+
+            <div th:if="${semPets}" class="bg-sand border border-sand rounded-2xl px-4 py-3 text-sm">
+                Nenhum pet cadastrado ainda.
+                <a th:href="@{/pets}" class="font-semibold text-pine hover:underline">Cadastrar um pet</a>
             </div>
 
-            <!-- Campo ID do Veterinário -->
             <div>
-                <label class="block text-sm font-medium text-gray-700">ID do Veterinário</label>
-                <input type="number" th:field="*{idVeterinario}" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm">
-                <span th:if="${#fields.hasErrors('idVeterinario')}" th:errors="*{idVeterinario}" class="text-red-500 text-xs italic"></span>
+                <div class="flex items-center justify-between gap-3 mb-1">
+                    <label class="block text-sm font-semibold" for="idPet">Pet</label>
+                    <a th:href="@{/pets}" class="text-xs font-semibold text-pine hover:underline">Cadastrar outro</a>
+                </div>
+                <select id="idPet" th:field="*{idPet}"
+                        class="w-full px-3 py-2.5 rounded-xl border border-sand bg-cream/50 focus:outline-none focus:ring-2 focus:ring-pine/40">
+                    <option value="">Selecione o pet</option>
+                    <option th:each="pet : ${pets}" th:value="${pet.id}"
+                            th:text="${pet.nome + ' · ' + pet.especie}"></option>
+                </select>
+                <span th:if="${#fields.hasErrors('idPet')}" th:errors="*{idPet}" class="text-red-600 text-xs"></span>
             </div>
 
-            <!-- Campo Data e Hora -->
             <div>
-                <label class="block text-sm font-medium text-gray-700">Data e Hora da Consulta</label>
-                <input type="datetime-local" th:field="*{dataHora}" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm">
-                <span th:if="${#fields.hasErrors('dataHora')}" th:errors="*{dataHora}" class="text-red-500 text-xs italic"></span>
+                <label class="block text-sm font-semibold mb-1" for="idVeterinario">Veterinário</label>
+                <select id="idVeterinario" th:field="*{idVeterinario}"
+                        class="w-full px-3 py-2.5 rounded-xl border border-sand bg-cream/50 focus:outline-none focus:ring-2 focus:ring-pine/40">
+                    <option value="">Selecione o veterinário</option>
+                    <option th:each="vet : ${veterinarios}" th:value="${vet.id}"
+                            th:text="${vet.nome + ' · CRMV ' + vet.crmv}"></option>
+                </select>
+                <span th:if="${#fields.hasErrors('idVeterinario')}" th:errors="*{idVeterinario}" class="text-red-600 text-xs"></span>
             </div>
 
-            <div class="flex justify-between items-center mt-6">
-                <a th:href="@{/home}" class="text-sm text-blue-600 hover:underline">Voltar ao Painel</a>
-                <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded-md hover:bg-blue-700 font-semibold shadow-sm">
-                    Confirmar Agendamento
+            <div>
+                <label class="block text-sm font-semibold mb-1" for="dataHora">Data e hora</label>
+                <input id="dataHora" type="datetime-local" th:field="*{dataHora}"
+                       class="w-full px-3 py-2.5 rounded-xl border border-sand bg-cream/50 focus:outline-none focus:ring-2 focus:ring-pine/40">
+                <p class="text-xs text-ink/50 mt-1">O horário precisa ser no futuro.</p>
+                <span th:if="${#fields.hasErrors('dataHora')}" th:errors="*{dataHora}" class="text-red-600 text-xs"></span>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                <a th:href="@{/home}" class="text-sm text-pine font-semibold hover:underline">Voltar ao painel</a>
+                <button type="submit" class="bg-pine hover:bg-pinedark text-white font-semibold px-6 py-3 rounded-xl">
+                    Confirmar agendamento
                 </button>
             </div>
         </form>
-    </div>
+    </section>
 
+    <aside class="space-y-4">
+        <div class="bg-pinedark text-cream rounded-3xl p-5">
+            <p class="text-xs uppercase tracking-wide text-cream/60">Depois de salvar</p>
+            <ol class="mt-3 space-y-3 text-sm">
+                <li>A consulta fica agendada para o pet escolhido.</li>
+                <li>O veterinário escolhe esse pet na lista do prontuário.</li>
+                <li>O tutor não abre a tela de prontuário.</li>
+            </ol>
+        </div>
+        <div class="bg-white border border-sand rounded-3xl p-5">
+            <p class="text-xs uppercase tracking-wide text-ink/50">Consultas marcadas</p>
+            <p th:if="${agendadas.isEmpty()}" class="text-sm text-ink/70 mt-3">Nenhum horário aguardando atendimento.</p>
+            <ul class="mt-3 space-y-3" th:if="${!agendadas.isEmpty()}">
+                <li th:each="consulta : ${agendadas}" class="border border-sand rounded-2xl p-3">
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <p class="font-semibold" th:text="${consulta.pet.nome}">Luna</p>
+                            <p class="text-sm text-ink/70" th:text="${#temporals.format(consulta.dataConsulta, 'dd/MM/yyyy HH:mm')}">01/01/2026 10:00</p>
+                            <p class="text-xs text-ink/50 mt-1" th:text="${consulta.veterinario.nome}">Enzo</p>
+                        </div>
+                        <form th:action="@{/agendamento/{id}/cancelar(id=${consulta.id})}" method="post"
+                              onsubmit="return confirm('Cancelar esta consulta?');">
+                            <button type="submit" class="text-xs font-semibold text-clay hover:underline">Cancelar</button>
+                        </form>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </aside>
+
+</main>
 </body>
 </html>

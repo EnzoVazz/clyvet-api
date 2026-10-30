@@ -1,51 +1,79 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
-<head>
-    <meta charset="UTF-8">
-    <title>Clyvet - Dashboard</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-gray-100">
+<head th:replace="~{fragments/chrome :: head('ClyVet · Painel')}"></head>
+<body class="bg-cream text-ink font-sans min-h-screen">
 
-    <nav class="bg-blue-800 p-4 text-white flex justify-between items-center">
-        <div class="font-bold text-xl">Clyvet - Painel de Controle</div>
-        
-        <div class="flex items-center gap-4">
-            <!-- Mostra o nome do usuário logado dinamicamente -->
-            <span class="text-sm">Logado como: <strong sec:authentication="name"></strong></span>
-            
-            <form th:action="@{/logout}" method="post">
-                <button type="submit" class="bg-red-500 hover:bg-red-600 px-4 py-2 rounded font-semibold text-sm">Sair</button>
-            </form>
-        </div>
-    </nav>
+<header th:replace="~{fragments/chrome :: nav}"></header>
 
-    <div class="container mx-auto mt-10 p-5 bg-white rounded-lg shadow max-w-4xl">
+<main class="max-w-6xl mx-auto px-4 py-8">
 
-        <div th:if="${param.acessoNegado}" class="bg-red-100 text-red-700 p-3 rounded mb-4 text-sm text-center">
-            Você não tem permissão para acessar essa área. Ela é exclusiva para outro perfil de usuário.
-        </div>
-
-        <h2 class="text-2xl font-bold text-gray-800 border-b pb-2 mb-6">Acesso Rápido</h2>
-        
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            
-            <!-- CAIXA EXCLUSIVA DO TUTOR -->
-            <div sec:authorize="hasRole('TUTOR')" class="border border-blue-200 rounded-lg p-6 bg-blue-50 flex flex-col items-center justify-center text-center">
-                <h3 class="text-lg font-bold text-blue-800 mb-2">Área do Tutor</h3>
-                <p class="text-sm text-gray-600 mb-4">Agende novas consultas para os seus pets com nossos especialistas.</p>
-                <a th:href="@{/agendamento/novo}" class="bg-blue-600 text-white px-6 py-2 rounded-md hover:bg-blue-700 font-semibold shadow w-full">Agendar Consulta</a>
-            </div>
-
-            <!-- CAIXA EXCLUSIVA DO VETERINÁRIO -->
-            <div sec:authorize="hasRole('VETERINARIO')" class="border border-green-200 rounded-lg p-6 bg-green-50 flex flex-col items-center justify-center text-center">
-                <h3 class="text-lg font-bold text-green-800 mb-2">Área Médica</h3>
-                <p class="text-sm text-gray-600 mb-4">Registre o diagnóstico e a prescrição do atendimento realizado.</p>
-                <a th:href="@{/prontuario/novo}" class="bg-green-600 text-white px-6 py-2 rounded-md hover:bg-green-700 font-semibold shadow w-full">Emitir Prontuário</a>
-            </div>
-
-        </div>
+    <div th:if="${param.acessoNegado}" class="bg-red-50 text-red-800 border border-red-200 rounded-2xl px-4 py-3 mb-6 text-sm">
+        Essa área é de outro perfil. O tutor agenda. O veterinário emite o prontuário.
     </div>
 
+    <section class="bg-pinedark text-cream rounded-3xl p-6 md:p-8 mb-6">
+        <p class="text-cream/70 text-sm">Painel de <span sec:authentication="name">usuário</span></p>
+        <h1 class="font-display text-3xl md:text-4xl mt-2">O cuidado do pet em um só lugar.</h1>
+        <p class="mt-3 text-cream/80 max-w-2xl">Do agendamento ao prontuário, cada atendimento fica ligado ao animal. O perfil logado libera só o fluxo da sua função.</p>
+    </section>
+
+    <section class="grid md:grid-cols-3 gap-3 mb-8">
+        <div class="bg-white border border-sand rounded-2xl p-4">
+            <p class="text-xs uppercase tracking-wide text-ink/50">01 · Tutor</p>
+            <p class="font-semibold mt-1">Agenda a consulta</p>
+            <p class="text-sm text-ink/70 mt-1">Pet, veterinário e horário entram como consulta agendada.</p>
+        </div>
+        <div class="bg-white border border-sand rounded-2xl p-4">
+            <p class="text-xs uppercase tracking-wide text-ink/50">02 · Veterinário</p>
+            <p class="font-semibold mt-1">Fecha o atendimento</p>
+            <p class="text-sm text-ink/70 mt-1">Diagnóstico e peso atualizam o prontuário. A consulta vira realizada.</p>
+        </div>
+        <div class="bg-white border border-sand rounded-2xl p-4">
+            <p class="text-xs uppercase tracking-wide text-ink/50">03 · Continuidade</p>
+            <p class="font-semibold mt-1">A fase do animal orienta o cuidado</p>
+            <p class="text-sm text-ink/70 mt-1">Filhote, adulto ou sênior, pela idade já usada na API.</p>
+        </div>
+    </section>
+
+    <h2 class="font-display text-2xl mb-4">O que você pode fazer agora</h2>
+    <div class="grid md:grid-cols-2 gap-4">
+
+        <article class="bg-white border border-sand rounded-3xl p-6 flex flex-col" sec:authorize="hasRole('TUTOR')">
+            <p class="text-xs uppercase tracking-wide text-pine font-semibold">Seu perfil · Tutor</p>
+            <h3 class="font-display text-2xl mt-2">Cuidar do pet</h3>
+            <p class="text-sm text-ink/70 mt-2 mb-6">Cadastre o animal e depois marque a consulta. Os dois ficam gravados no banco.</p>
+            <div class="mt-auto flex flex-col gap-2">
+                <a th:href="@{/pets}" class="inline-flex justify-center border border-pine text-pine font-semibold px-5 py-3 rounded-xl hover:bg-moss">Cadastrar pet</a>
+                <a th:href="@{/agendamento/novo}" class="inline-flex justify-center bg-pine hover:bg-pinedark text-white font-semibold px-5 py-3 rounded-xl">Abrir agendamento</a>
+            </div>
+        </article>
+
+        <article class="bg-sand/70 border border-sand rounded-3xl p-6" sec:authorize="hasRole('VETERINARIO')">
+            <p class="text-xs uppercase tracking-wide text-ink/50 font-semibold">Tutor</p>
+            <h3 class="font-display text-2xl mt-2 text-ink/70">Agendar consulta</h3>
+            <p class="text-sm text-ink/60 mt-2">Bloqueado para este login. Só o tutor abre o agendamento.</p>
+        </article>
+
+        <article class="bg-white border border-sand rounded-3xl p-6 flex flex-col" sec:authorize="hasRole('VETERINARIO')">
+            <p class="text-xs uppercase tracking-wide text-clay font-semibold">Seu perfil · Veterinário</p>
+            <h3 class="font-display text-2xl mt-2">Emitir prontuário</h3>
+            <p class="text-sm text-ink/70 mt-2 mb-6">Registre diagnóstico e peso de uma consulta já marcada. O status passa para realizada.</p>
+            <a th:href="@{/prontuario/novo}" class="mt-auto inline-flex justify-center bg-clay hover:bg-pinedark text-white font-semibold px-5 py-3 rounded-xl">Abrir prontuário</a>
+        </article>
+
+        <article class="bg-sand/70 border border-sand rounded-3xl p-6" sec:authorize="hasRole('TUTOR')">
+            <p class="text-xs uppercase tracking-wide text-ink/50 font-semibold">Veterinário</p>
+            <h3 class="font-display text-2xl mt-2 text-ink/70">Emitir prontuário</h3>
+            <p class="text-sm text-ink/60 mt-2">Bloqueado para este login. Só o veterinário emite o prontuário.</p>
+        </article>
+    </div>
+
+    <a th:href="@{/linha-do-cuidado}" class="mt-4 block bg-white border border-sand rounded-3xl p-6 hover:border-pine">
+        <p class="text-xs uppercase tracking-wide text-ink/50">Acompanhamento</p>
+        <h3 class="font-display text-2xl mt-1">Ver a linha do cuidado</h3>
+        <p class="text-sm text-ink/70 mt-2">A jornada do pet entre o registro anterior, a consulta e o retorno, com a fase pela idade.</p>
+    </a>
+
+</main>
 </body>
 </html>

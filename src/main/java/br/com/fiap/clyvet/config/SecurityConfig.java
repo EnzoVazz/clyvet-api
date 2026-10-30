@@ -28,6 +28,7 @@ public class SecurityConfig {
                 .requestMatchers("/login", "/logout").permitAll()
                 .requestMatchers("/api/**").permitAll()
                 .requestMatchers("/agendamento/**").hasRole("TUTOR")
+                .requestMatchers("/pets/**").hasRole("TUTOR")
                 .requestMatchers("/prontuario/**").hasRole("VETERINARIO")
                 .requestMatchers("/home").authenticated()
                 .anyRequest().authenticated()

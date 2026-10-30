@@ -159,14 +159,16 @@ Ou execute diretamente a classe `ClyvetApplication.java` pela sua IDE.
 
 ## 🌐 Acesso da Aplicação
 
-A aplicação será iniciada por padrão em:
+A aplicação publicada está em:
 
 ```text
-http://localhost:8080
+https://clyvet-api.onrender.com
 ```
 
-- Tela de login: `http://localhost:8080/login`
-- Documentação Swagger: `http://localhost:8080/swagger-ui/index.html`
+- Tela de login: `https://clyvet-api.onrender.com/login`
+- Documentação Swagger: `https://clyvet-api.onrender.com/swagger-ui/index.html`
+
+No computador, com o projeto rodando localmente, o mesmo acesso fica em `http://localhost:8080`.
 
 ---
 

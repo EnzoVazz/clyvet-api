@@ -15,4 +15,9 @@ public class WebController {
     public String homePage() {
         return "home"; 
     }
+
+    @GetMapping("/linha-do-cuidado")
+    public String linhaDoCuidado() {
+        return "linha-do-cuidado";
+    }
 }

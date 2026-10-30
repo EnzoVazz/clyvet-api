@@ -1,38 +1,78 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>Clyvet - Login</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-blue-50 h-screen flex items-center justify-center">
+<head th:replace="~{fragments/chrome :: head('ClyVet · Entrar')}"></head>
+<body class="bg-cream text-ink font-sans min-h-screen">
 
-    <div class="bg-white p-8 rounded-lg shadow-md w-96">
-        <h1 class="text-2xl font-bold text-center text-blue-800 mb-6">Clyvet API</h1>
-        
-        <!-- Mensagem de Erro do Spring Security -->
-        <div th:if="${param.error}" class="bg-red-100 text-red-700 p-2 rounded mb-4 text-sm text-center">
-            Usuário ou senha inválidos.
-        </div>
-        
-        <div th:if="${param.logout}" class="bg-green-100 text-green-700 p-2 rounded mb-4 text-sm text-center">
-            Você saiu com sucesso.
-        </div>
+    <main class="min-h-screen grid lg:grid-cols-2">
+        <section class="bg-pinedark text-cream px-8 py-12 lg:px-14 flex flex-col justify-between">
+            <div>
+                <div class="flex items-center gap-3">
+                    <span class="w-11 h-11 rounded-2xl bg-pine grid place-items-center font-display text-xl">Cv</span>
+                    <span class="font-display text-3xl">ClyVet</span>
+                </div>
+                <p class="mt-10 font-display text-4xl leading-tight max-w-md">O histórico do pet deixa de ficar espalhado entre clínicas.</p>
+                <p class="mt-4 text-cream/75 max-w-md">Tutor agenda. Veterinário registra o atendimento. O cuidado continua no mesmo prontuário.</p>
+            </div>
 
-        <form th:action="@{/login}" method="post" class="space-y-4">
-            <div>
-                <label class="block text-sm font-medium text-gray-700">Usuário</label>
-                <input type="text" name="username" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500" required>
+            <ol class="mt-12 space-y-4 text-sm">
+                <li class="flex gap-3">
+                    <span class="w-7 h-7 rounded-full bg-pine grid place-items-center shrink-0">1</span>
+                    <span>O tutor marca a consulta do pet.</span>
+                </li>
+                <li class="flex gap-3">
+                    <span class="w-7 h-7 rounded-full bg-pine grid place-items-center shrink-0">2</span>
+                    <span>O veterinário emite o diagnóstico e atualiza o peso.</span>
+                </li>
+                <li class="flex gap-3">
+                    <span class="w-7 h-7 rounded-full bg-pine grid place-items-center shrink-0">3</span>
+                    <span>A linha do cuidado mostra a fase do animal: filhote, adulto ou sênior.</span>
+                </li>
+            </ol>
+        </section>
+
+        <section class="flex items-center justify-center px-6 py-12">
+            <div class="w-full max-w-md">
+                <h1 class="font-display text-3xl">Entrar</h1>
+                <p class="text-sm text-ink/70 mt-2 mb-6">Use o perfil de tutor ou de veterinário. Cada um vê um fluxo diferente.</p>
+
+                <div th:if="${param.error}" class="bg-red-50 text-red-800 border border-red-200 rounded-2xl px-4 py-3 mb-4 text-sm">
+                    Usuário ou senha inválidos.
+                </div>
+                <div th:if="${param.logout}" class="bg-moss text-pinedark border border-pine/20 rounded-2xl px-4 py-3 mb-4 text-sm">
+                    Você saiu com sucesso.
+                </div>
+
+                <form th:action="@{/login}" method="post" class="space-y-4 bg-white border border-sand rounded-3xl p-6 shadow-sm">
+                    <div>
+                        <label class="block text-sm font-semibold mb-1" for="username">Usuário</label>
+                        <input id="username" type="text" name="username" autocomplete="username" required
+                               class="w-full px-3 py-2.5 rounded-xl border border-sand bg-cream/60 focus:outline-none focus:ring-2 focus:ring-pine/40">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1" for="password">Senha</label>
+                        <input id="password" type="password" name="password" autocomplete="current-password" required
+                               class="w-full px-3 py-2.5 rounded-xl border border-sand bg-cream/60 focus:outline-none focus:ring-2 focus:ring-pine/40">
+                    </div>
+                    <button type="submit" class="w-full bg-pine hover:bg-pinedark text-white font-semibold py-3 rounded-xl">
+                        Entrar no ClyVet
+                    </button>
+                </form>
+
+                <div class="mt-6 grid grid-cols-2 gap-3 text-sm">
+                    <div class="bg-white border border-sand rounded-2xl p-4">
+                        <p class="text-xs uppercase tracking-wide text-ink/50">Tutor</p>
+                        <p class="font-semibold mt-1">tutor.lucas</p>
+                        <p class="text-ink/60">senha 123456</p>
+                    </div>
+                    <div class="bg-white border border-sand rounded-2xl p-4">
+                        <p class="text-xs uppercase tracking-wide text-ink/50">Veterinário</p>
+                        <p class="font-semibold mt-1">vet.enzo</p>
+                        <p class="text-ink/60">senha 123456</p>
+                    </div>
+                </div>
             </div>
-            <div>
-                <label class="block text-sm font-medium text-gray-700">Senha</label>
-                <input type="password" name="password" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500" required>
-            </div>
-            <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700">
-                Entrar no Sistema
-            </button>
-        </form>
-    </div>
+        </section>
+    </main>
 
 </body>
 </html>

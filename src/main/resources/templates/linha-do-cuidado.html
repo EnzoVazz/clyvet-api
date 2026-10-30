@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/chrome :: head('ClyVet · Linha do cuidado')}"></head>
+<body class="bg-cream text-ink font-sans min-h-screen">
+
+<header th:replace="~{fragments/chrome :: nav}"></header>
+
+<main class="max-w-6xl mx-auto px-4 py-8">
+
+    <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
+        <div>
+            <p class="text-xs uppercase tracking-wide text-clay font-semibold">Acompanhamento</p>
+            <h1 class="font-display text-3xl md:text-4xl mt-1">Linha do cuidado</h1>
+            <p class="text-sm text-ink/70 mt-2 max-w-2xl">Do registro anterior ao retorno, a clínica acompanha o pet no mesmo histórico.</p>
+        </div>
+        <a th:href="@{/home}" class="text-sm font-semibold text-pine hover:underline">Voltar ao painel</a>
+    </div>
+
+    <section class="grid lg:grid-cols-[280px_minmax(0,1fr)] gap-4">
+        <article class="bg-pinedark text-cream rounded-3xl p-6">
+            <p class="text-xs uppercase tracking-wide text-cream/60">Pet</p>
+            <h2 class="font-display text-3xl mt-2">Luna</h2>
+            <p class="text-cream/80 mt-1">Gata · 4 anos</p>
+            <dl class="mt-6 space-y-3 text-sm">
+                <div class="flex justify-between gap-4 border-t border-white/15 pt-3">
+                    <dt class="text-cream/60">Fase</dt>
+                    <dd>Adulto</dd>
+                </div>
+                <div class="flex justify-between gap-4 border-t border-white/15 pt-3">
+                    <dt class="text-cream/60">Último peso</dt>
+                    <dd>4,2 kg</dd>
+                </div>
+                <div class="flex justify-between gap-4 border-t border-white/15 pt-3">
+                    <dt class="text-cream/60">Próximo passo</dt>
+                    <dd>Retorno</dd>
+                </div>
+            </dl>
+        </article>
+
+        <article class="bg-white border border-sand rounded-3xl p-6">
+            <h2 class="font-display text-2xl">Histórico que a clínica passa a enxergar</h2>
+            <ol class="mt-6 space-y-0">
+                <li class="grid grid-cols-[88px_16px_minmax(0,1fr)] gap-3">
+                    <p class="text-sm text-ink/50 pt-0.5">12 ago</p>
+                    <span class="flex flex-col items-center">
+                        <span class="w-3 h-3 rounded-full bg-pine mt-1"></span>
+                        <span class="w-px flex-1 bg-sand"></span>
+                    </span>
+                    <div class="pb-6">
+                        <p class="font-semibold">Vacina de rotina</p>
+                        <p class="text-sm text-ink/70">Registro anterior, visível para a próxima clínica sem pedir o papel ao tutor.</p>
+                    </div>
+                </li>
+                <li class="grid grid-cols-[88px_16px_minmax(0,1fr)] gap-3">
+                    <p class="text-sm text-ink/50 pt-0.5">02 out</p>
+                    <span class="flex flex-col items-center">
+                        <span class="w-3 h-3 rounded-full bg-clay mt-1"></span>
+                        <span class="w-px flex-1 bg-sand"></span>
+                    </span>
+                    <div class="pb-6">
+                        <p class="font-semibold">Consulta realizada</p>
+                        <p class="text-sm text-ink/70">Peso 4,2 kg. Diagnóstico de exemplo: controle nutricional e prevenção padrão.</p>
+                    </div>
+                </li>
+                <li class="grid grid-cols-[88px_16px_minmax(0,1fr)] gap-3">
+                    <p class="text-sm text-ink/50 pt-0.5">18 nov</p>
+                    <span class="flex flex-col items-center">
+                        <span class="w-3 h-3 rounded-full bg-ink/30 mt-1"></span>
+                    </span>
+                    <div>
+                        <p class="font-semibold">Retorno sugerido</p>
+                        <p class="text-sm text-ink/70">Ainda não agendado. O tutor marca esse horário na tela de agendamento.</p>
+                    </div>
+                </li>
+            </ol>
+        </article>
+    </section>
+
+    <section class="mt-4">
+        <h2 class="font-display text-2xl mb-3">Fase do cuidado pela idade</h2>
+        <div class="grid md:grid-cols-3 gap-3">
+            <article class="bg-white border border-sand rounded-2xl p-5">
+                <p class="text-xs uppercase tracking-wide text-ink/50">Até 1 ano</p>
+                <h3 class="font-semibold mt-1">Filhote</h3>
+                <p class="text-sm text-ink/70 mt-2">Vacinas primárias e vermifugação.</p>
+            </article>
+            <article class="bg-moss border border-pine/20 rounded-2xl p-5">
+                <p class="text-xs uppercase tracking-wide text-pine">2 a 7 anos · caso da Luna</p>
+                <h3 class="font-semibold mt-1">Adulto</h3>
+                <p class="text-sm text-ink/70 mt-2">Prevenção padrão e controle nutricional.</p>
+            </article>
+            <article class="bg-white border border-sand rounded-2xl p-5">
+                <p class="text-xs uppercase tracking-wide text-ink/50">Acima de 7 anos</p>
+                <h3 class="font-semibold mt-1">Sênior</h3>
+                <p class="text-sm text-ink/70 mt-2">Check-up geriátrico e score de risco.</p>
+            </article>
+        </div>
+    </section>
+
+</main>
+</body>
+</html>
